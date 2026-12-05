@@ -5,7 +5,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import dev.eidentification.bankid.client.model.CompletionData;
 import dev.eidentification.bankid.client.model.HintType;
 import dev.eidentification.bankid.client.model.enums.Status;
+import org.jspecify.annotations.Nullable;
 
+import java.util.Objects;
 import java.util.StringJoiner;
 
 /**
@@ -29,6 +31,7 @@ public final class CollectResponse implements Response {
     /**
      * RP should use the hintCode to provide the user with details and instructions and keep on calling collect until failed or complete.
      */
+    @Nullable
     private final HintType hint;
 
     /**
@@ -36,14 +39,15 @@ public final class CollectResponse implements Response {
      * The completionData includes signature, user information and the OCSP response. RP should verify user information to proceed.
      * RP should retain completion data for future reference, compliance and audit purposes.
      */
+    @Nullable
     private final CompletionData completionData;
 
     @JsonCreator
     public CollectResponse(
         @JsonProperty("orderRef") final String orderRef,
         @JsonProperty("status") final Status status,
-        @JsonProperty("hintCode") final HintType hint,
-        @JsonProperty("completionData") final CompletionData completionData) {
+        @JsonProperty("hintCode") @Nullable final HintType hint,
+        @JsonProperty("completionData") @Nullable final CompletionData completionData) {
         this.orderRef = orderRef;
         this.status = status;
         this.hint = hint;
@@ -58,10 +62,12 @@ public final class CollectResponse implements Response {
         return status;
     }
 
+    @Nullable
     public HintType getHint() {
         return hint;
     }
 
+    @Nullable
     public CompletionData getCompletionData() {
         return completionData;
     }
@@ -75,25 +81,15 @@ public final class CollectResponse implements Response {
             return false;
         }
 
-        if (!getOrderRef().equals(that.getOrderRef())) {
-            return false;
-        }
-        if (getStatus() != that.getStatus()) {
-            return false;
-        }
-        if (!getHint().equals(that.getHint())) {
-            return false;
-        }
-        return getCompletionData().equals(that.getCompletionData());
+        return Objects.equals(orderRef, that.orderRef)
+            && status == that.status
+            && Objects.equals(hint, that.hint)
+            && Objects.equals(completionData, that.completionData);
     }
 
     @Override
     public int hashCode() {
-        int result = getOrderRef().hashCode();
-        result = 31 * result + getStatus().hashCode();
-        result = 31 * result + getHint().hashCode();
-        result = 31 * result + getCompletionData().hashCode();
-        return result;
+        return Objects.hash(orderRef, status, hint, completionData);
     }
 
     @Override

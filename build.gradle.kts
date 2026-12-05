@@ -21,6 +21,7 @@ repositories {
 
 dependencies {
     implementation(libs.jackson.core.databind)
+    implementation(libs.jackson.databind.jsr310)
     implementation(libs.jspecify)
 
     testImplementation(libs.junit.jupiter.api)
