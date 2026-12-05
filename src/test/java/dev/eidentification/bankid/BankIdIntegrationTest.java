@@ -1,9 +1,13 @@
 package dev.eidentification.bankid;
 
+import dev.eidentification.bankid.client.model.App;
 import dev.eidentification.bankid.client.model.PhoneRequirement;
 import dev.eidentification.bankid.client.model.Requirement;
 import dev.eidentification.bankid.client.model.UserVisibleData;
+import dev.eidentification.bankid.client.model.Web;
 import dev.eidentification.bankid.client.model.enums.CallInitiator;
+import dev.eidentification.bankid.client.model.enums.CardReader;
+import dev.eidentification.bankid.client.model.enums.StepUpType;
 import dev.eidentification.bankid.client.request.AuthenticationRequest;
 import dev.eidentification.bankid.client.request.CancelRequest;
 import dev.eidentification.bankid.client.request.CollectRequest;
@@ -66,6 +70,71 @@ class BankIdIntegrationTest extends IntegrationTest {
         final AuthenticateResponse authenticateResponse = authenticateResponseCompletableFuture.get();
 
         assertOrder(authenticateResponse);
+    }
+
+    @Test
+    void authenticateWithWebAndRequirements() {
+        given();
+
+        final AuthenticateResponse authenticateResponse = bankId.authenticate(
+            AuthenticationRequest.builder()
+                .endUserIp("192.168.1.1")
+                .returnUrl("https://example.com/auth#nonce=a3618c72")
+                .returnRisk(true)
+                .web(Web.builder()
+                    .referringDomain("example.com")
+                    .userAgent("Mozilla/5.0")
+                    .deviceIdentifier("f1e3813ab36f114d4b0c2b3636617511")
+                    .build())
+                .requirement(Requirement.builder()
+                    .pinCode(true)
+                    .cardReader(CardReader.CLASS1)
+                    .certificatePolicies("1.2.3.4.5", "1.2.3.4.10")
+                    .stepUp(StepUpType.MRTD, StepUpType.FACE)
+                    .build())
+                .build());
+
+        assertOrder(authenticateResponse);
+    }
+
+    @Test
+    void signWithApp() {
+        given();
+
+        final SignResponse response = bankId.sign(
+            SignRequest.builder()
+                .endUserIp("192.168.1.1")
+                .userVisibleData(UserVisibleData.of("Hello"))
+                .returnRisk(true)
+                .app(App.builder()
+                    .appIdentifier("com.example.app")
+                    .deviceOS("IOS 16.7.7")
+                    .deviceModelName("Apple iPhone14,3")
+                    .deviceIdentifier("f1e3813ab36f114d4b0c2b3636617511")
+                    .build())
+                .requirement(Requirement.builder()
+                    .mrtd(true)
+                    .build())
+                .build());
+
+        assertOrder(response);
+    }
+
+    @Test
+    void phoneAuthenticateWithRequirements() {
+        given();
+
+        final PhoneAuthenticateResponse phoneAuthenticateResponse = bankId.phoneAuthenticate(
+            PhoneAuthenticationRequest.builder()
+                .personalNumber(personalNumber())
+                .callInitiator(CallInitiator.USER)
+                .requirement(PhoneRequirement.builder()
+                    .certificatePolicies("1.2.3.4.25")
+                    .stepUp(StepUpType.MRTD)
+                    .build())
+                .build());
+
+        assertOrder(phoneAuthenticateResponse);
     }
 
     @Test

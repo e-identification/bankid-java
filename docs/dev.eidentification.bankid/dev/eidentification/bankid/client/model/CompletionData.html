@@ -30,6 +30,7 @@ loadScripts(document, 'script');</script>
 <li><a href="package-summary.html">Package</a></li>
 <li class="nav-bar-cell1-rev">Class</li>
 <li><a href="package-tree.html">Tree</a></li>
+<li><a href="../../../../../../deprecated-list.html">Deprecated</a></li>
 <li><a href="../../../../../../index-all.html">Index</a></li>
 <li><a href="../../../../../../help-doc.html#class">Help</a></li>
 </ul>
@@ -98,7 +99,7 @@ loadScripts(document, 'script');</script>
 <dd><code><span id="param-bankIdIssueDate">bankIdIssueDate</span></code> - The date the BankID was issued to the user.
                         The issue date of the ID expressed using ISO 8601 date format YYYY-MM-DD with a UTC time zone offset.</dd>
 <dd><code><span id="param-stepUp">stepUp</span></code> - Information about extra verifications that were part of the transaction.
-                        Only present if a mrtd (machine readable travel document) check was required.</dd>
+                        Only present if a step up was required.</dd>
 <dd><code><span id="param-signature">signature</span></code> - The signature as described in the BankID Signature Profile specification. String. Base64-encoded. XML signature.</dd>
 <dd><code><span id="param-ocspResponse">ocspResponse</span></code> - The OCSP response. String. Base64-encoded.
                         The OCSP response is signed by a certificate that has the same issuer as the certificate being verified.
@@ -106,9 +107,11 @@ loadScripts(document, 'script');</script>
                         SHA-1 hash over the base 64 XML signature encoded as UTF-8.
                         12 random bytes is added after the hash.
                         The nonce is 32 bytes (20 + 12).</dd>
+<dd><code><span id="param-risk">risk</span></code> - The risk level of the order. Only present if returnRisk was set in the order, and may be absent
+                        if the risk could not be calculated.</dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">CompletionData</span>(<a href="User.html" title="class in dev.eidentification.bankid.client.model">User</a>&nbsp;user, <a href="Device.html" title="class in dev.eidentification.bankid.client.model">Device</a>&nbsp;device, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;bankIdIssueDate, @Nullable <a href="CompletionData.StepUp.html" title="class in dev.eidentification.bankid.client.model">CompletionData.StepUp</a>&nbsp;stepUp, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;signature, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;ocspResponse)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">CompletionData</span>(<a href="User.html" title="class in dev.eidentification.bankid.client.model">User</a>&nbsp;user, <a href="Device.html" title="class in dev.eidentification.bankid.client.model">Device</a>&nbsp;device, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;bankIdIssueDate, @Nullable <a href="CompletionData.StepUp.html" title="class in dev.eidentification.bankid.client.model">CompletionData.StepUp</a>&nbsp;stepUp, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;signature, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;ocspResponse, @Nullable <a href="enums/Risk.html" title="enum class in dev.eidentification.bankid.client.model.enums">Risk</a>&nbsp;risk)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">A final state when an order is successful. The user has provided the security code and completed the order.
  The completionData includes signature, user information and the OCSP response.
@@ -142,12 +145,13 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(dev.eidentification.bankid.client.model.User,dev.eidentification.bankid.client.model.Device,java.time.LocalDate,dev.eidentification.bankid.client.model.CompletionData.StepUp,java.lang.String,java.lang.String)" class="member-name-link">CompletionData</a><wbr>(<a href="User.html" title="class in dev.eidentification.bankid.client.model">User</a>&nbsp;user,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(dev.eidentification.bankid.client.model.User,dev.eidentification.bankid.client.model.Device,java.time.LocalDate,dev.eidentification.bankid.client.model.CompletionData.StepUp,java.lang.String,java.lang.String,dev.eidentification.bankid.client.model.enums.Risk)" class="member-name-link">CompletionData</a><wbr>(<a href="User.html" title="class in dev.eidentification.bankid.client.model">User</a>&nbsp;user,
  <a href="Device.html" title="class in dev.eidentification.bankid.client.model">Device</a>&nbsp;device,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;bankIdIssueDate,
  @Nullable <a href="CompletionData.StepUp.html" title="class in dev.eidentification.bankid.client.model">CompletionData.StepUp</a>&nbsp;stepUp,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;signature,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;ocspResponse)</code></div>
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;ocspResponse,
+ @Nullable <a href="enums/Risk.html" title="enum class in dev.eidentification.bankid.client.model.enums">Risk</a>&nbsp;risk)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>CompletionData</code> record class.</div>
 </div>
@@ -190,24 +194,29 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-ocspResponse"><code>ocspResponse</code></a> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#signature()" class="member-name-link">signature</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="enums/Risk.html" title="enum class in dev.eidentification.bankid.client.model.enums">Risk</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#risk()" class="member-name-link">risk</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-risk"><code>risk</code></a> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#signature()" class="member-name-link">signature</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-signature"><code>signature</code></a> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="CompletionData.StepUp.html" title="class in dev.eidentification.bankid.client.model">CompletionData.StepUp</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stepUp()" class="member-name-link">stepUp</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="CompletionData.StepUp.html" title="class in dev.eidentification.bankid.client.model">CompletionData.StepUp</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stepUp()" class="member-name-link">stepUp</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-stepUp"><code>stepUp</code></a> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="User.html" title="class in dev.eidentification.bankid.client.model">User</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#user()" class="member-name-link">user</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="User.html" title="class in dev.eidentification.bankid.client.model">User</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#user()" class="member-name-link">user</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-user"><code>user</code></a> record component.</div>
 </div>
 </div>
@@ -228,14 +237,15 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(dev.eidentification.bankid.client.model.User,dev.eidentification.bankid.client.model.Device,java.time.LocalDate,dev.eidentification.bankid.client.model.CompletionData.StepUp,java.lang.String,java.lang.String)">
+<section class="detail" id="&lt;init&gt;(dev.eidentification.bankid.client.model.User,dev.eidentification.bankid.client.model.Device,java.time.LocalDate,dev.eidentification.bankid.client.model.CompletionData.StepUp,java.lang.String,java.lang.String,dev.eidentification.bankid.client.model.enums.Risk)">
 <h3>CompletionData</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CompletionData</span><wbr><span class="parameters">(<a href="User.html" title="class in dev.eidentification.bankid.client.model">User</a>&nbsp;user,
  <a href="Device.html" title="class in dev.eidentification.bankid.client.model">Device</a>&nbsp;device,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;bankIdIssueDate,
  @Nullable <a href="CompletionData.StepUp.html" title="class in dev.eidentification.bankid.client.model">CompletionData.StepUp</a>&nbsp;stepUp,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;signature,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;ocspResponse)</span></div>
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;ocspResponse,
+ @Nullable <a href="enums/Risk.html" title="enum class in dev.eidentification.bankid.client.model.enums">Risk</a>&nbsp;risk)</span></div>
 <div class="block">Creates an instance of a <code>CompletionData</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -245,6 +255,7 @@ loadScripts(document, 'script');</script>
 <dd><code>stepUp</code> - the value for the <a href="#param-stepUp"><code>stepUp</code></a> record component</dd>
 <dd><code>signature</code> - the value for the <a href="#param-signature"><code>signature</code></a> record component</dd>
 <dd><code>ocspResponse</code> - the value for the <a href="#param-ocspResponse"><code>ocspResponse</code></a> record component</dd>
+<dd><code>risk</code> - the value for the <a href="#param-risk"><code>risk</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -360,6 +371,17 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <a href="#param-ocspResponse"><code>ocspResponse</code></a> record component</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="risk()">
+<h3>risk</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="enums/Risk.html" title="enum class in dev.eidentification.bankid.client.model.enums">Risk</a></span>&nbsp;<span class="element-name">risk</span>()</div>
+<div class="block">Returns the value of the <a href="#param-risk"><code>risk</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-risk"><code>risk</code></a> record component</dd>
 </dl>
 </section>
 </li>

@@ -2,7 +2,11 @@ package dev.eidentification.bankid.client.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import dev.eidentification.bankid.client.model.enums.CardReader;
+import dev.eidentification.bankid.client.model.enums.StepUpType;
+import dev.eidentification.bankid.exceptions.BankIdRequirementException;
 import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * RP may use the requirement parameter to describe how a signature must be created and verified.
@@ -19,9 +23,13 @@ import org.jspecify.annotations.Nullable;
  *                            "no value" – defaults to "class1". This condition should be combined with a certificatePolicies
  *                            for a smart card to avoid undefined behaviour.
  * @param certificatePolicies The oid in certificate policies in the user certificate. List of String.
- *                            One wildcard "" is allowed from position 5 and forward i.e. 1.2.752.78.
+ *                            One wildcard is allowed from position 5 and forward i.e. "1.2.752.78.*".
  * @param personalNumber      The personal number of the user. String 12 digits. Century must be included.
  *                            If the personal number is excluded, the client must be started with the autoStartToken returned in the response.
+ * @param mrtd                Users are required to confirm their identity with a valid Swedish passport or national ID card.
+ *                            Can not be combined with stepUp.
+ * @param stepUp              Users are required to perform a step up, using one of the given identity confirmations.
+ *                            Can not be combined with mrtd.
  */
 public record Requirement(
     @Nullable
@@ -34,11 +42,28 @@ public record Requirement(
 
     @Nullable
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    String certificatePolicies,
+    List<String> certificatePolicies,
 
     @Nullable
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    String personalNumber) {
+    String personalNumber,
+
+    @Nullable
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    Boolean mrtd,
+
+    @Nullable
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    List<StepUpType> stepUp) {
+
+    public Requirement {
+        certificatePolicies = certificatePolicies == null ? null : List.copyOf(certificatePolicies);
+        stepUp = stepUp == null ? null : List.copyOf(stepUp);
+
+        if (mrtd != null && stepUp != null) {
+            throw new BankIdRequirementException("Mrtd and stepUp cannot both be set");
+        }
+    }
 
     /**
      * Returns a new instance of RequirementBuilder.
@@ -58,9 +83,14 @@ public record Requirement(
         @Nullable
         private CardReader cardReader;
         @Nullable
-        private String certificatePolicies;
+        private List<String> certificatePolicies;
         @Nullable
         private String personalNumber;
+
+        @Nullable
+        private Boolean mrtd;
+        @Nullable
+        private List<StepUpType> stepUp;
 
         RequirementBuilder() {
         }
@@ -96,8 +126,55 @@ public record Requirement(
          *                            One wildcard "" is allowed from position 5 and forward i.e. 1.2.752.78.
          * @return The RequirementBuilder object to allow method chaining.
          */
-        public RequirementBuilder certificatePolicies(@Nullable final String certificatePolicies) {
-            this.certificatePolicies = certificatePolicies;
+        public RequirementBuilder certificatePolicies(@Nullable final List<String> certificatePolicies) {
+            this.certificatePolicies = certificatePolicies == null ? null : List.copyOf(certificatePolicies);
+            return this;
+        }
+
+        /**
+         * Sets the certificate policies requirement.
+         *
+         * @param certificatePolicies The oids in certificate policies in the user certificate.
+         * @return This builder.
+         */
+        public RequirementBuilder certificatePolicies(final String... certificatePolicies) {
+            this.certificatePolicies = List.of(certificatePolicies);
+            return this;
+        }
+
+        /**
+         * Sets whether users are required to confirm their identity with a valid Swedish passport or national ID card.
+         * Can not be combined with stepUp.
+         *
+         * @param mrtd Whether an MRTD check is required.
+         * @return This builder.
+         */
+        public RequirementBuilder mrtd(@Nullable final Boolean mrtd) {
+            this.mrtd = mrtd;
+            return this;
+        }
+
+        /**
+         * Sets the step up requirement. The user may choose between the given identity confirmations.
+         * Can not be combined with mrtd.
+         *
+         * @param stepUp The allowed identity confirmations.
+         * @return This builder.
+         */
+        public RequirementBuilder stepUp(@Nullable final List<StepUpType> stepUp) {
+            this.stepUp = stepUp == null ? null : List.copyOf(stepUp);
+            return this;
+        }
+
+        /**
+         * Sets the step up requirement. The user may choose between the given identity confirmations.
+         * Can not be combined with mrtd.
+         *
+         * @param stepUp The allowed identity confirmations.
+         * @return This builder.
+         */
+        public RequirementBuilder stepUp(final StepUpType... stepUp) {
+            this.stepUp = List.of(stepUp);
             return this;
         }
 
@@ -119,13 +196,13 @@ public record Requirement(
          * @return The built Requirement object.
          */
         public Requirement build() {
-            return new Requirement(this.pinCode, this.cardReader, this.certificatePolicies, this.personalNumber);
+            return new Requirement(this.pinCode, this.cardReader, this.certificatePolicies, this.personalNumber, this.mrtd, this.stepUp);
         }
 
         @Override
         public String toString() {
             return "Requirement.RequirementBuilder(pinCode=" + this.pinCode + ", cardReader=" + this.cardReader + ", certificatePolicies=" +
-                this.certificatePolicies + ", personalNumber=" + this.personalNumber + ")";
+                this.certificatePolicies + ", personalNumber=" + this.personalNumber + ", mrtd=" + this.mrtd + ", stepUp=" + this.stepUp + ")";
         }
     }
 }

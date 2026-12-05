@@ -2,7 +2,11 @@ package dev.eidentification.bankid.client.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import dev.eidentification.bankid.client.model.enums.CardReader;
+import dev.eidentification.bankid.client.model.enums.StepUpType;
+import dev.eidentification.bankid.exceptions.BankIdRequirementException;
 import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * RP may use the requirement parameter to describe how a signature must be created and verified.
@@ -32,7 +36,11 @@ import org.jspecify.annotations.Nullable;
  *                            "no value" – defaults to "class1". This condition should be combined with a certificatePolicies
  *                            for a smart card to avoid undefined behaviour.
  * @param certificatePolicies The oid in certificate policies in the user certificate. List of String.
- *                            One wildcard "" is allowed from position 5 and forward i.e. 1.2.752.78.
+ *                            One wildcard is allowed from position 5 and forward i.e. "1.2.752.78.*".
+ * @param mrtd                Users are required to confirm their identity with a valid Swedish passport or national ID card.
+ *                            Can not be combined with stepUp.
+ * @param stepUp              Users are required to perform a step up, using one of the given identity confirmations.
+ *                            Can not be combined with mrtd.
  */
 public record PhoneRequirement(
     @Nullable
@@ -45,7 +53,24 @@ public record PhoneRequirement(
 
     @Nullable
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    String certificatePolicies) {
+    List<String> certificatePolicies,
+
+    @Nullable
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    Boolean mrtd,
+
+    @Nullable
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    List<StepUpType> stepUp) {
+
+    public PhoneRequirement {
+        certificatePolicies = certificatePolicies == null ? null : List.copyOf(certificatePolicies);
+        stepUp = stepUp == null ? null : List.copyOf(stepUp);
+
+        if (mrtd != null && stepUp != null) {
+            throw new BankIdRequirementException("Mrtd and stepUp cannot both be set");
+        }
+    }
 
     /**
      * Creates a new instance of PhoneRequirementBuilder.
@@ -66,7 +91,12 @@ public record PhoneRequirement(
         @Nullable
         private CardReader cardReader;
         @Nullable
-        private String certificatePolicies;
+        private List<String> certificatePolicies;
+
+        @Nullable
+        private Boolean mrtd;
+        @Nullable
+        private List<StepUpType> stepUp;
 
         PhoneRequirementBuilder() {
         }
@@ -99,8 +129,55 @@ public record PhoneRequirement(
          * @param certificatePolicies String representing the specific certificate policies for the user certificate.
          * @return This builder, but with certificatePolicies property set.
          */
-        public PhoneRequirementBuilder certificatePolicies(@Nullable final String certificatePolicies) {
-            this.certificatePolicies = certificatePolicies;
+        public PhoneRequirementBuilder certificatePolicies(@Nullable final List<String> certificatePolicies) {
+            this.certificatePolicies = certificatePolicies == null ? null : List.copyOf(certificatePolicies);
+            return this;
+        }
+
+        /**
+         * Sets the certificate policies requirement.
+         *
+         * @param certificatePolicies The oids in certificate policies in the user certificate.
+         * @return This builder.
+         */
+        public PhoneRequirementBuilder certificatePolicies(final String... certificatePolicies) {
+            this.certificatePolicies = List.of(certificatePolicies);
+            return this;
+        }
+
+        /**
+         * Sets whether users are required to confirm their identity with a valid Swedish passport or national ID card.
+         * Can not be combined with stepUp.
+         *
+         * @param mrtd Whether an MRTD check is required.
+         * @return This builder.
+         */
+        public PhoneRequirementBuilder mrtd(@Nullable final Boolean mrtd) {
+            this.mrtd = mrtd;
+            return this;
+        }
+
+        /**
+         * Sets the step up requirement. The user may choose between the given identity confirmations.
+         * Can not be combined with mrtd.
+         *
+         * @param stepUp The allowed identity confirmations.
+         * @return This builder.
+         */
+        public PhoneRequirementBuilder stepUp(@Nullable final List<StepUpType> stepUp) {
+            this.stepUp = stepUp == null ? null : List.copyOf(stepUp);
+            return this;
+        }
+
+        /**
+         * Sets the step up requirement. The user may choose between the given identity confirmations.
+         * Can not be combined with mrtd.
+         *
+         * @param stepUp The allowed identity confirmations.
+         * @return This builder.
+         */
+        public PhoneRequirementBuilder stepUp(final StepUpType... stepUp) {
+            this.stepUp = List.of(stepUp);
             return this;
         }
 
@@ -110,13 +187,13 @@ public record PhoneRequirement(
          * @return A new instance of PhoneRequirement.
          */
         public PhoneRequirement build() {
-            return new PhoneRequirement(this.pinCode, this.cardReader, this.certificatePolicies);
+            return new PhoneRequirement(this.pinCode, this.cardReader, this.certificatePolicies, this.mrtd, this.stepUp);
         }
 
         @Override
         public String toString() {
             return "PhoneRequirement.PhoneRequirementBuilder(pinCode=" + this.pinCode + ", cardReader=" + this.cardReader + ", certificatePolicies=" +
-                this.certificatePolicies + ")";
+                this.certificatePolicies + ", mrtd=" + this.mrtd + ", stepUp=" + this.stepUp + ")";
         }
     }
 }

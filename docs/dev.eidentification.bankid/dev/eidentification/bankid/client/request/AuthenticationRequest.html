@@ -30,6 +30,7 @@ loadScripts(document, 'script');</script>
 <li><a href="package-summary.html">Package</a></li>
 <li class="nav-bar-cell1-rev">Class</li>
 <li><a href="package-tree.html">Tree</a></li>
+<li><a href="../../../../../../deprecated-list.html">Deprecated</a></li>
 <li><a href="../../../../../../index-all.html">Index</a></li>
 <li><a href="../../../../../../help-doc.html#class">Help</a></li>
 </ul>
@@ -101,13 +102,18 @@ loadScripts(document, 'script');</script>
                               1-200 000 characters after base 64-encoding.</dd>
 <dd><code><span id="param-userVisibleDataFormat">userVisibleDataFormat</span></code> - This parameter indicates that userVisibleData holds formatting characters which, will potentially
                               make the text displayed to the user nicer to look at.</dd>
+<dd><code><span id="param-returnUrl">returnUrl</span></code> - The URL the BankID app returns to when an order started on the same device completes.
+                              Should include a nonce for the session.</dd>
+<dd><code><span id="param-returnRisk">returnRisk</span></code> - If true, a risk indicator is included in the collect response when the order completes.</dd>
+<dd><code><span id="param-app">app</span></code> - Additional data about the app the order is started from. Can not be combined with web.</dd>
+<dd><code><span id="param-web">web</span></code> - Additional data about the web page the order is started from. Can not be combined with app.</dd>
 </dl>
 <dl class="notes">
 <dt>All Implemented Interfaces:</dt>
 <dd><code><a href="Request.html" title="interface in dev.eidentification.bankid.client.request">Request</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">AuthenticationRequest</span>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;endUserIp, @Nullable <a href="../model/Requirement.html" title="class in dev.eidentification.bankid.client.model">Requirement</a>&nbsp;requirement, @Nullable <a href="../model/UserVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserVisibleData</a>&nbsp;userVisibleData, @Nullable <a href="../model/UserNonVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserNonVisibleData</a>&nbsp;userNonVisibleData, @Nullable <a href="../model/enums/VisibleDataFormat.html" title="enum class in dev.eidentification.bankid.client.model.enums">VisibleDataFormat</a>&nbsp;userVisibleDataFormat)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">AuthenticationRequest</span>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;endUserIp, @Nullable <a href="../model/Requirement.html" title="class in dev.eidentification.bankid.client.model">Requirement</a>&nbsp;requirement, @Nullable <a href="../model/UserVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserVisibleData</a>&nbsp;userVisibleData, @Nullable <a href="../model/UserNonVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserNonVisibleData</a>&nbsp;userNonVisibleData, @Nullable <a href="../model/enums/VisibleDataFormat.html" title="enum class in dev.eidentification.bankid.client.model.enums">VisibleDataFormat</a>&nbsp;userVisibleDataFormat, @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;returnUrl, @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;returnRisk, @Nullable <a href="../model/App.html" title="class in dev.eidentification.bankid.client.model">App</a>&nbsp;app, @Nullable <a href="../model/Web.html" title="class in dev.eidentification.bankid.client.model">Web</a>&nbsp;web)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a>
 implements <a href="Request.html" title="interface in dev.eidentification.bankid.client.request">Request</a></span></div>
 <div class="block">Represents an authentication request.</div>
@@ -137,11 +143,15 @@ implements <a href="Request.html" title="interface in dev.eidentification.bankid
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,dev.eidentification.bankid.client.model.Requirement,dev.eidentification.bankid.client.model.UserVisibleData,dev.eidentification.bankid.client.model.UserNonVisibleData,dev.eidentification.bankid.client.model.enums.VisibleDataFormat)" class="member-name-link">AuthenticationRequest</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;endUserIp,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,dev.eidentification.bankid.client.model.Requirement,dev.eidentification.bankid.client.model.UserVisibleData,dev.eidentification.bankid.client.model.UserNonVisibleData,dev.eidentification.bankid.client.model.enums.VisibleDataFormat,java.lang.String,java.lang.Boolean,dev.eidentification.bankid.client.model.App,dev.eidentification.bankid.client.model.Web)" class="member-name-link">AuthenticationRequest</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;endUserIp,
  @Nullable <a href="../model/Requirement.html" title="class in dev.eidentification.bankid.client.model">Requirement</a>&nbsp;requirement,
  @Nullable <a href="../model/UserVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserVisibleData</a>&nbsp;userVisibleData,
  @Nullable <a href="../model/UserNonVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserNonVisibleData</a>&nbsp;userNonVisibleData,
- @Nullable <a href="../model/enums/VisibleDataFormat.html" title="enum class in dev.eidentification.bankid.client.model.enums">VisibleDataFormat</a>&nbsp;userVisibleDataFormat)</code></div>
+ @Nullable <a href="../model/enums/VisibleDataFormat.html" title="enum class in dev.eidentification.bankid.client.model.enums">VisibleDataFormat</a>&nbsp;userVisibleDataFormat,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;returnUrl,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;returnRisk,
+ @Nullable <a href="../model/App.html" title="class in dev.eidentification.bankid.client.model">App</a>&nbsp;app,
+ @Nullable <a href="../model/Web.html" title="class in dev.eidentification.bankid.client.model">Web</a>&nbsp;web)</code></div>
 <div class="col-last even-row-color">
 <div class="block">AuthenticationRequest constructor.</div>
 </div>
@@ -159,55 +169,75 @@ implements <a href="Request.html" title="interface in dev.eidentification.bankid
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="AuthenticationRequest.AuthenticationRequestBuilder.html" title="class in dev.eidentification.bankid.client.request">AuthenticationRequest.AuthenticationRequestBuilder</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#builder()" class="member-name-link">builder</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/App.html" title="class in dev.eidentification.bankid.client.model">App</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#app()" class="member-name-link">app</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-app"><code>app</code></a> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="AuthenticationRequest.AuthenticationRequestBuilder.html" title="class in dev.eidentification.bankid.client.request">AuthenticationRequest.AuthenticationRequestBuilder</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#builder()" class="member-name-link">builder</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates a new instance of AuthenticationRequestBuilder.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#endUserIp()" class="member-name-link">endUserIp</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#endUserIp()" class="member-name-link">endUserIp</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-endUserIp"><code>endUserIp</code></a> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUri()" class="member-name-link">getUri</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUri()" class="member-name-link">getUri</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the URI of the authentication request.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/Requirement.html" title="class in dev.eidentification.bankid.client.model">Requirement</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requirement()" class="member-name-link">requirement</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/Requirement.html" title="class in dev.eidentification.bankid.client.model">Requirement</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requirement()" class="member-name-link">requirement</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-requirement"><code>requirement</code></a> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#returnRisk()" class="member-name-link">returnRisk</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-returnRisk"><code>returnRisk</code></a> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#returnUrl()" class="member-name-link">returnUrl</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-returnUrl"><code>returnUrl</code></a> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/UserNonVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserNonVisibleData</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#userNonVisibleData()" class="member-name-link">userNonVisibleData</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/UserNonVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserNonVisibleData</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#userNonVisibleData()" class="member-name-link">userNonVisibleData</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-userNonVisibleData"><code>userNonVisibleData</code></a> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/UserVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserVisibleData</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#userVisibleData()" class="member-name-link">userVisibleData</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/UserVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserVisibleData</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#userVisibleData()" class="member-name-link">userVisibleData</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-userVisibleData"><code>userVisibleData</code></a> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/enums/VisibleDataFormat.html" title="enum class in dev.eidentification.bankid.client.model.enums">VisibleDataFormat</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#userVisibleDataFormat()" class="member-name-link">userVisibleDataFormat</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/enums/VisibleDataFormat.html" title="enum class in dev.eidentification.bankid.client.model.enums">VisibleDataFormat</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#userVisibleDataFormat()" class="member-name-link">userVisibleDataFormat</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-userVisibleDataFormat"><code>userVisibleDataFormat</code></a> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/Web.html" title="class in dev.eidentification.bankid.client.model">Web</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#web()" class="member-name-link">web</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-web"><code>web</code></a> record component.</div>
 </div>
 </div>
 </div>
@@ -227,13 +257,17 @@ implements <a href="Request.html" title="interface in dev.eidentification.bankid
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.String,dev.eidentification.bankid.client.model.Requirement,dev.eidentification.bankid.client.model.UserVisibleData,dev.eidentification.bankid.client.model.UserNonVisibleData,dev.eidentification.bankid.client.model.enums.VisibleDataFormat)">
+<section class="detail" id="&lt;init&gt;(java.lang.String,dev.eidentification.bankid.client.model.Requirement,dev.eidentification.bankid.client.model.UserVisibleData,dev.eidentification.bankid.client.model.UserNonVisibleData,dev.eidentification.bankid.client.model.enums.VisibleDataFormat,java.lang.String,java.lang.Boolean,dev.eidentification.bankid.client.model.App,dev.eidentification.bankid.client.model.Web)">
 <h3>AuthenticationRequest</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AuthenticationRequest</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;endUserIp,
  @Nullable <a href="../model/Requirement.html" title="class in dev.eidentification.bankid.client.model">Requirement</a>&nbsp;requirement,
  @Nullable <a href="../model/UserVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserVisibleData</a>&nbsp;userVisibleData,
  @Nullable <a href="../model/UserNonVisibleData.html" title="class in dev.eidentification.bankid.client.model">UserNonVisibleData</a>&nbsp;userNonVisibleData,
- @Nullable <a href="../model/enums/VisibleDataFormat.html" title="enum class in dev.eidentification.bankid.client.model.enums">VisibleDataFormat</a>&nbsp;userVisibleDataFormat)</span></div>
+ @Nullable <a href="../model/enums/VisibleDataFormat.html" title="enum class in dev.eidentification.bankid.client.model.enums">VisibleDataFormat</a>&nbsp;userVisibleDataFormat,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;returnUrl,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;returnRisk,
+ @Nullable <a href="../model/App.html" title="class in dev.eidentification.bankid.client.model">App</a>&nbsp;app,
+ @Nullable <a href="../model/Web.html" title="class in dev.eidentification.bankid.client.model">Web</a>&nbsp;web)</span></div>
 <div class="block">AuthenticationRequest constructor.</div>
 <dl class="notes">
 <dt>Throws:</dt>
@@ -366,6 +400,50 @@ implements <a href="Request.html" title="interface in dev.eidentification.bankid
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <a href="#param-userVisibleDataFormat"><code>userVisibleDataFormat</code></a> record component</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="returnUrl()">
+<h3>returnUrl</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">returnUrl</span>()</div>
+<div class="block">Returns the value of the <a href="#param-returnUrl"><code>returnUrl</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-returnUrl"><code>returnUrl</code></a> record component</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="returnRisk()">
+<h3>returnRisk</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name">returnRisk</span>()</div>
+<div class="block">Returns the value of the <a href="#param-returnRisk"><code>returnRisk</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-returnRisk"><code>returnRisk</code></a> record component</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="app()">
+<h3>app</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="../model/App.html" title="class in dev.eidentification.bankid.client.model">App</a></span>&nbsp;<span class="element-name">app</span>()</div>
+<div class="block">Returns the value of the <a href="#param-app"><code>app</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-app"><code>app</code></a> record component</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="web()">
+<h3>web</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="../model/Web.html" title="class in dev.eidentification.bankid.client.model">Web</a></span>&nbsp;<span class="element-name">web</span>()</div>
+<div class="block">Returns the value of the <a href="#param-web"><code>web</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-web"><code>web</code></a> record component</dd>
 </dl>
 </section>
 </li>

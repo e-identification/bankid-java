@@ -30,6 +30,7 @@ loadScripts(document, 'script');</script>
 <li><a href="package-summary.html">Package</a></li>
 <li class="nav-bar-cell1-rev">Class</li>
 <li><a href="package-tree.html">Tree</a></li>
+<li><a href="../../../../../../deprecated-list.html">Deprecated</a></li>
 <li><a href="../../../../../../index-all.html">Index</a></li>
 <li><a href="../../../../../../help-doc.html#class">Help</a></li>
 </ul>
@@ -103,12 +104,16 @@ loadScripts(document, 'script');</script>
                             "no value" – defaults to "class1". This condition should be combined with a certificatePolicies
                             for a smart card to avoid undefined behaviour.</dd>
 <dd><code><span id="param-certificatePolicies">certificatePolicies</span></code> - The oid in certificate policies in the user certificate. List of String.
-                            One wildcard "" is allowed from position 5 and forward i.e. 1.2.752.78.</dd>
+                            One wildcard is allowed from position 5 and forward i.e. "1.2.752.78.*".</dd>
 <dd><code><span id="param-personalNumber">personalNumber</span></code> - The personal number of the user. String 12 digits. Century must be included.
                             If the personal number is excluded, the client must be started with the autoStartToken returned in the response.</dd>
+<dd><code><span id="param-mrtd">mrtd</span></code> - Users are required to confirm their identity with a valid Swedish passport or national ID card.
+                            Can not be combined with stepUp.</dd>
+<dd><code><span id="param-stepUp">stepUp</span></code> - Users are required to perform a step up, using one of the given identity confirmations.
+                            Can not be combined with mrtd.</dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">Requirement</span>(@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;pinCode, @Nullable <a href="enums/CardReader.html" title="enum class in dev.eidentification.bankid.client.model.enums">CardReader</a>&nbsp;cardReader, @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;certificatePolicies, @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;personalNumber)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">Requirement</span>(@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;pinCode, @Nullable <a href="enums/CardReader.html" title="enum class in dev.eidentification.bankid.client.model.enums">CardReader</a>&nbsp;cardReader, @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;certificatePolicies, @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;personalNumber, @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;mrtd, @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="enums/StepUpType.html" title="enum class in dev.eidentification.bankid.client.model.enums">StepUpType</a>&gt;&nbsp;stepUp)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">RP may use the requirement parameter to describe how a signature must be created and verified.
  A typical use case is to require Mobile BankID or a certain card reader.
@@ -141,10 +146,12 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.Boolean,dev.eidentification.bankid.client.model.enums.CardReader,java.lang.String,java.lang.String)" class="member-name-link">Requirement</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;pinCode,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.Boolean,dev.eidentification.bankid.client.model.enums.CardReader,java.util.List,java.lang.String,java.lang.Boolean,java.util.List)" class="member-name-link">Requirement</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;pinCode,
  @Nullable <a href="enums/CardReader.html" title="enum class in dev.eidentification.bankid.client.model.enums">CardReader</a>&nbsp;cardReader,
- @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;certificatePolicies,
- @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;personalNumber)</code></div>
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;certificatePolicies,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;personalNumber,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;mrtd,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="enums/StepUpType.html" title="enum class in dev.eidentification.bankid.client.model.enums">StepUpType</a>&gt;&nbsp;stepUp)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>Requirement</code> record class.</div>
 </div>
@@ -172,7 +179,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-cardReader"><code>cardReader</code></a> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#certificatePolicies()" class="member-name-link">certificatePolicies</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-certificatePolicies"><code>certificatePolicies</code></a> record component.</div>
@@ -187,15 +194,25 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#personalNumber()" class="member-name-link">personalNumber</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mrtd()" class="member-name-link">mrtd</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-mrtd"><code>mrtd</code></a> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#personalNumber()" class="member-name-link">personalNumber</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-personalNumber"><code>personalNumber</code></a> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pinCode()" class="member-name-link">pinCode</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pinCode()" class="member-name-link">pinCode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-pinCode"><code>pinCode</code></a> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="enums/StepUpType.html" title="enum class in dev.eidentification.bankid.client.model.enums">StepUpType</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stepUp()" class="member-name-link">stepUp</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-stepUp"><code>stepUp</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -220,12 +237,14 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.Boolean,dev.eidentification.bankid.client.model.enums.CardReader,java.lang.String,java.lang.String)">
+<section class="detail" id="&lt;init&gt;(java.lang.Boolean,dev.eidentification.bankid.client.model.enums.CardReader,java.util.List,java.lang.String,java.lang.Boolean,java.util.List)">
 <h3>Requirement</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Requirement</span><wbr><span class="parameters">(@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;pinCode,
  @Nullable <a href="enums/CardReader.html" title="enum class in dev.eidentification.bankid.client.model.enums">CardReader</a>&nbsp;cardReader,
- @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;certificatePolicies,
- @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;personalNumber)</span></div>
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;certificatePolicies,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;personalNumber,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;mrtd,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="enums/StepUpType.html" title="enum class in dev.eidentification.bankid.client.model.enums">StepUpType</a>&gt;&nbsp;stepUp)</span></div>
 <div class="block">Creates an instance of a <code>Requirement</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -233,6 +252,8 @@ loadScripts(document, 'script');</script>
 <dd><code>cardReader</code> - the value for the <a href="#param-cardReader"><code>cardReader</code></a> record component</dd>
 <dd><code>certificatePolicies</code> - the value for the <a href="#param-certificatePolicies"><code>certificatePolicies</code></a> record component</dd>
 <dd><code>personalNumber</code> - the value for the <a href="#param-personalNumber"><code>personalNumber</code></a> record component</dd>
+<dd><code>mrtd</code> - the value for the <a href="#param-mrtd"><code>mrtd</code></a> record component</dd>
+<dd><code>stepUp</code> - the value for the <a href="#param-stepUp"><code>stepUp</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -321,7 +342,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="certificatePolicies()">
 <h3>certificatePolicies</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">certificatePolicies</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">certificatePolicies</span>()</div>
 <div class="block">Returns the value of the <a href="#param-certificatePolicies"><code>certificatePolicies</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -337,6 +358,28 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <a href="#param-personalNumber"><code>personalNumber</code></a> record component</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="mrtd()">
+<h3>mrtd</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name">mrtd</span>()</div>
+<div class="block">Returns the value of the <a href="#param-mrtd"><code>mrtd</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-mrtd"><code>mrtd</code></a> record component</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="stepUp()">
+<h3>stepUp</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="enums/StepUpType.html" title="enum class in dev.eidentification.bankid.client.model.enums">StepUpType</a>&gt;</span>&nbsp;<span class="element-name">stepUp</span>()</div>
+<div class="block">Returns the value of the <a href="#param-stepUp"><code>stepUp</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-stepUp"><code>stepUp</code></a> record component</dd>
 </dl>
 </section>
 </li>
