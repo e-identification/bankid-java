@@ -94,7 +94,7 @@ public class Client {
         try {
             httpRequest = httpRequest(request);
         } catch (final JsonProcessingException e) {
-            return CompletableFuture.failedFuture(e);
+            return CompletableFuture.failedFuture(new BankIdException(e));
         }
 
         return httpClient

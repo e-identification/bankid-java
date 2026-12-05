@@ -47,7 +47,9 @@ public enum HintCode {
     EXPIRED_TRANSACTION("expiredTransaction"),
 
     /**
-     * This error is returned if:
+     * Returned when the certificate cannot be used.
+     * <p>
+     * This happens if:
      * <p>
      * The user has entered the wrong PIN code too many times. The BankID cannot be used.
      * The user’s BankID is blocked.

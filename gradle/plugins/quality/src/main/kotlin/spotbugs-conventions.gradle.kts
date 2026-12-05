@@ -1,11 +1,10 @@
 plugins {
     id("java-library")
-    id("java-gradle-plugin")
     id("com.github.spotbugs")
 }
 
 spotbugs {
-    toolVersion = "4.8.3"
+    toolVersion = "4.10.5"
 
     tasks.spotbugsMain {
         reports.create("html") {

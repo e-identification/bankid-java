@@ -8,6 +8,7 @@ import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
@@ -29,12 +30,12 @@ public final class QRCodeUtils {
      *
      * @param qrStartToken  the start token from the auth or sign response.
      * @param qrStartSecret the start secret from the auth or sign response.
-     * @param orderTime     the time at which the auth or sign response was received.
+     * @param orderTime     the instant at which the auth or sign response was received.
      * @return a string representing the generated QR code.
      * @throws NullPointerException if any of the parameters are null
      * @throws BankIdException      if an error occurs during MAC generation.
      */
-    public static String qrCode(final String qrStartToken, final String qrStartSecret, final LocalDateTime orderTime) {
+    public static String qrCode(final String qrStartToken, final String qrStartSecret, final Instant orderTime) {
         Objects.requireNonNull(qrStartToken);
         Objects.requireNonNull(qrStartSecret);
         Objects.requireNonNull(orderTime);
@@ -44,8 +45,27 @@ public final class QRCodeUtils {
         return generateQrCode(qrStartToken, elapsedTimeInSeconds, qrAuthCode);
     }
 
-    private static String calculateElapsedTimeInSeconds(final LocalDateTime orderTime) {
-        return Long.toString(orderTime.until(LocalDateTime.now(ZoneId.systemDefault()), ChronoUnit.SECONDS));
+    /**
+     * Generates a QR code.
+     *
+     * @param qrStartToken  the start token from the auth or sign response.
+     * @param qrStartSecret the start secret from the auth or sign response.
+     * @param orderTime     the time at which the auth or sign response was received, in the system default time zone.
+     * @return a string representing the generated QR code.
+     * @throws NullPointerException if any of the parameters are null
+     * @throws BankIdException      if an error occurs during MAC generation.
+     * @deprecated a local date time is ambiguous around daylight saving time transitions,
+     *     use {@link #qrCode(String, String, Instant)} instead.
+     */
+    @Deprecated(since = "0.17.0")
+    public static String qrCode(final String qrStartToken, final String qrStartSecret, final LocalDateTime orderTime) {
+        Objects.requireNonNull(orderTime);
+
+        return qrCode(qrStartToken, qrStartSecret, orderTime.atZone(ZoneId.systemDefault()).toInstant());
+    }
+
+    private static String calculateElapsedTimeInSeconds(final Instant orderTime) {
+        return Long.toString(orderTime.until(Instant.now(), ChronoUnit.SECONDS));
     }
 
     private static String generateQrCode(final String qrStartToken, final String qrTime, final String qrAuthCode) {
