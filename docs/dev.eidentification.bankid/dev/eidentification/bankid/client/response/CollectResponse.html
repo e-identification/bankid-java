@@ -10,7 +10,7 @@
 <link rel="stylesheet" type="text/css" href="../../../../../../stylesheet.css" title="Style">
 <link rel="stylesheet" type="text/css" href="../../../../../../script-dir/jquery-ui.min.css" title="Style">
 <script type="text/javascript" src="../../../../../../script.js"></script>
-<script type="text/javascript" src="../../../../../../script-dir/jquery-3.6.1.min.js"></script>
+<script type="text/javascript" src="../../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../../script-dir/jquery-ui.min.js"></script>
 </head>
 <body class="class-declaration-page">
@@ -111,8 +111,8 @@ implements <a href="Response.html" title="interface in dev.eidentification.banki
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,dev.eidentification.bankid.client.model.enums.Status,dev.eidentification.bankid.client.model.HintType,dev.eidentification.bankid.client.model.CompletionData)" class="member-name-link">CollectResponse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;orderRef,
  <a href="../model/enums/Status.html" title="enum class in dev.eidentification.bankid.client.model.enums">Status</a>&nbsp;status,
- <a href="../model/HintType.html" title="class in dev.eidentification.bankid.client.model">HintType</a>&nbsp;hint,
- <a href="../model/CompletionData.html" title="class in dev.eidentification.bankid.client.model">CompletionData</a>&nbsp;completionData)</code></div>
+ @Nullable <a href="../model/HintType.html" title="class in dev.eidentification.bankid.client.model">HintType</a>&nbsp;hint,
+ @Nullable <a href="../model/CompletionData.html" title="class in dev.eidentification.bankid.client.model">CompletionData</a>&nbsp;completionData)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
@@ -131,10 +131,10 @@ implements <a href="Response.html" title="interface in dev.eidentification.banki
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/CompletionData.html" title="class in dev.eidentification.bankid.client.model">CompletionData</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/CompletionData.html" title="class in dev.eidentification.bankid.client.model">CompletionData</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCompletionData()" class="member-name-link">getCompletionData</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/HintType.html" title="class in dev.eidentification.bankid.client.model">HintType</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../model/HintType.html" title="class in dev.eidentification.bankid.client.model">HintType</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHint()" class="member-name-link">getHint</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
@@ -171,8 +171,8 @@ implements <a href="Response.html" title="interface in dev.eidentification.banki
 <h3>CollectResponse</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CollectResponse</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;orderRef,
  <a href="../model/enums/Status.html" title="enum class in dev.eidentification.bankid.client.model.enums">Status</a>&nbsp;status,
- <a href="../model/HintType.html" title="class in dev.eidentification.bankid.client.model">HintType</a>&nbsp;hint,
- <a href="../model/CompletionData.html" title="class in dev.eidentification.bankid.client.model">CompletionData</a>&nbsp;completionData)</span></div>
+ @Nullable <a href="../model/HintType.html" title="class in dev.eidentification.bankid.client.model">HintType</a>&nbsp;hint,
+ @Nullable <a href="../model/CompletionData.html" title="class in dev.eidentification.bankid.client.model">CompletionData</a>&nbsp;completionData)</span></div>
 </section>
 </li>
 </ul>
@@ -198,13 +198,13 @@ implements <a href="Response.html" title="interface in dev.eidentification.banki
 <li>
 <section class="detail" id="getHint()">
 <h3>getHint</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/HintType.html" title="class in dev.eidentification.bankid.client.model">HintType</a></span>&nbsp;<span class="element-name">getHint</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="../model/HintType.html" title="class in dev.eidentification.bankid.client.model">HintType</a></span>&nbsp;<span class="element-name">getHint</span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="getCompletionData()">
 <h3>getCompletionData</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/CompletionData.html" title="class in dev.eidentification.bankid.client.model">CompletionData</a></span>&nbsp;<span class="element-name">getCompletionData</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="../model/CompletionData.html" title="class in dev.eidentification.bankid.client.model">CompletionData</a></span>&nbsp;<span class="element-name">getCompletionData</span>()</div>
 </section>
 </li>
 <li>
