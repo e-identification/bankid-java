@@ -1,13 +1,6 @@
 plugins {
     id("java-library")
-    id("java-gradle-plugin")
     id("com.vanniktech.maven.publish")
-}
-
-afterEvaluate {
-  tasks.named("generateMetadataFileForPluginMavenPublication") {
-    dependsOn("pluginMavenPlainJavadocJar")
-  }
 }
 
 mavenPublishing {
@@ -18,12 +11,12 @@ mavenPublishing {
   pom {
     name.set("BankID SDK")
     description.set("A SDK to interact with the BankID API.")
-    url.set("https://github.com/NicklasWallgren/bankid-java")
+    url.set("https://github.com/e-identification/bankid-java")
     licenses {
       license {
         name.set("MIT Licence")
-        url.set("https://github.com/NicklasWallgren/bankid-java/blob/master/LICENSE")
-        distribution.set("https://github.com/NicklasWallgren/bankid-java/blob/master/LICENSE")
+        url.set("https://github.com/e-identification/bankid-java/blob/master/LICENSE")
+        distribution.set("https://github.com/e-identification/bankid-java/blob/master/LICENSE")
       }
     }
     developers {
@@ -34,9 +27,9 @@ mavenPublishing {
       }
     }
     scm {
-      url.set("https://github.com/NicklasWallgren/bankid-java")
-      connection.set("scm:git:git://github.com/NicklasWallgren/bankid-java.git")
-      developerConnection.set("scm:git:ssh://github.com/NicklasWallgren/bankid-java.git")
+      url.set("https://github.com/e-identification/bankid-java")
+      connection.set("scm:git:git://github.com/e-identification/bankid-java.git")
+      developerConnection.set("scm:git:ssh://github.com/e-identification/bankid-java.git")
     }
   }
 }

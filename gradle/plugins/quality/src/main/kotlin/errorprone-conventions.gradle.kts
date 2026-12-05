@@ -2,47 +2,35 @@ import net.ltgt.gradle.errorprone.errorprone
 
 plugins {
     id("java-library")
-    id("java-gradle-plugin")
     id("net.ltgt.errorprone")
     id("net.ltgt.nullaway")
 }
 
 dependencies {
-    errorprone("com.google.errorprone:error_prone_core:2.25.0")
-    errorprone("com.uber.nullaway:nullaway:0.10.24")
+    errorprone("com.google.errorprone:error_prone_core:2.53.0")
+    errorprone("com.uber.nullaway:nullaway:0.14.4")
 }
 
 // Disable error prone by default
 tasks.withType<JavaCompile>().configureEach {
-    options.errorprone.isEnabled = false
+    options.errorprone.enabled = false
 }
-
-@Suppress("UnstableApiUsage")
-configurations {
-    val classpathsIterable = Iterable {
-        iterator {
-            yield(compileClasspath.get())
-            yield(runtimeClasspath.get())
-        }
-    }
-    errorprone.get().setExtendsFrom(classpathsIterable)
-}
-
-val errorproneConfig = configurations.errorprone.get()
 
 tasks.register("errorProne", JavaCompile::class) {
+    val main = sourceSets.main.get()
+
     options.isFork = true
     options.isIncremental = true
-    options.annotationProcessorPath = errorproneConfig
+    options.annotationProcessorPath = configurations.annotationProcessor.get()
     options.compilerArgs.addAll(arrayOf("-Werror"))
 
-    source = fileTree("src/main/java")
-    classpath = errorproneConfig
-    destinationDirectory.set(file("${layout.buildDirectory}/classes/errorprone"))
+    source = main.java
+    classpath = main.compileClasspath
+    destinationDirectory.set(layout.buildDirectory.dir("classes/errorprone"))
     outputs.upToDateWhen() { false }
 
     options.errorprone {
-        isEnabled = true
+        enabled = true
         disableWarningsInGeneratedCode = true
         ignoreUnknownCheckNames = false
         allErrorsAsWarnings = false

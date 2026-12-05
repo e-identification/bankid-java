@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import dev.eidentification.bankid.internal.annotations.Internal;
 import dev.eidentification.bankid.client.model.HintType;
-import dev.eidentification.bankid.client.model.enums.ErrorCode;
 import dev.eidentification.bankid.client.model.enums.HintCode;
 import org.jspecify.annotations.Nullable;
 
@@ -16,7 +15,7 @@ import java.io.IOException;
 public class HintTypeSerializer extends StdDeserializer<HintType> {
 
     HintTypeSerializer() {
-        super(ErrorCode.class);
+        super(HintType.class);
     }
 
     @Nullable

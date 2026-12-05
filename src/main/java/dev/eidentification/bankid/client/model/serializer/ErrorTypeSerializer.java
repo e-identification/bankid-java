@@ -15,7 +15,7 @@ import java.io.IOException;
 public class ErrorTypeSerializer extends StdDeserializer<ErrorType> {
 
     ErrorTypeSerializer() {
-        super(ErrorCode.class);
+        super(ErrorType.class);
     }
 
     @Override

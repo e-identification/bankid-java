@@ -1,11 +1,10 @@
 plugins {
     id("java-library")
-    id("java-gradle-plugin")
     id("checkstyle")
 }
 
 checkstyle {
-    toolVersion = "10.3.2"
+    toolVersion = "14.5.0"
     isIgnoreFailures = true
     maxWarnings = 0
 }
