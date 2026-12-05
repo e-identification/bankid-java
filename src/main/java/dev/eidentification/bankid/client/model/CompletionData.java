@@ -1,5 +1,8 @@
 package dev.eidentification.bankid.client.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import org.jspecify.annotations.Nullable;
+
 import java.time.LocalDate;
 
 /**
@@ -13,9 +16,7 @@ import java.time.LocalDate;
  * @param bankIdIssueDate The date the BankID was issued to the user.
  *                        The issue date of the ID expressed using ISO 8601 date format YYYY-MM-DD with a UTC time zone offset.
  * @param stepUp          Information about extra verifications that were part of the transaction.
- *                        mrtd: Indicate if there was a check of the mrtd (machine readable travel document). Boolean.
- *                        True if the mrtd check was performed and passed.
- *                        False if the mrtd check was performed but failed.
+ *                        Only present if a mrtd (machine readable travel document) check was required.
  * @param signature       The signature as described in the BankID Signature Profile specification. String. Base64-encoded. XML signature.
  * @param ocspResponse    The OCSP response. String. Base64-encoded.
  *                        The OCSP response is signed by a certificate that has the same issuer as the certificate being verified.
@@ -27,8 +28,18 @@ import java.time.LocalDate;
 public record CompletionData(
     User user,
     Device device,
+    @JsonFormat(pattern = "uuuu-MM-dd['Z']")
     LocalDate bankIdIssueDate,
-    boolean stepUp,
+    @Nullable
+    StepUp stepUp,
     String signature,
     String ocspResponse) {
+
+    /**
+     * Information about extra verifications that were part of the transaction.
+     *
+     * @param mrtd True if the mrtd check was performed and passed, false if it was performed but failed.
+     */
+    public record StepUp(boolean mrtd) {
+    }
 }

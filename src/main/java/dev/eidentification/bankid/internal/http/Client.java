@@ -2,16 +2,16 @@ package dev.eidentification.bankid.internal.http;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.eidentification.bankid.client.request.Request;
+import dev.eidentification.bankid.client.response.ErrorResponse;
 import dev.eidentification.bankid.client.response.Response;
+import dev.eidentification.bankid.configuration.Configuration;
+import dev.eidentification.bankid.configuration.Pkcs12;
 import dev.eidentification.bankid.exceptions.BankIdApiErrorException;
 import dev.eidentification.bankid.exceptions.BankIdApiUnexpectedResponseException;
 import dev.eidentification.bankid.exceptions.BankIdException;
 import dev.eidentification.bankid.internal.annotations.Internal;
 import dev.eidentification.bankid.internal.ssl.SslUtils;
-import dev.eidentification.bankid.client.request.Request;
-import dev.eidentification.bankid.client.response.ErrorResponse;
-import dev.eidentification.bankid.configuration.Configuration;
-import dev.eidentification.bankid.configuration.Pkcs12;
 
 import javax.net.ssl.SSLContext;
 import java.io.IOException;
@@ -28,7 +28,7 @@ public class Client {
 
     private final HttpClient httpClient;
     private final Configuration configuration;
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = ObjectMapperFactory.create();
 
     private Client(final HttpClient httpClient, final Configuration configuration) {
         this.httpClient = httpClient;

@@ -7,10 +7,9 @@ mockito-inline = "5.2.0"
 
 [libraries]
 jackson-core-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
-jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+jackson-databind-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
 
-#junit5 = { module = "org.junit:junit-bom", version.ref = "junit-jupiter" }
-#junit5-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit-jupiter" }
 junit-jupiter-params = { module = "org.junit.jupiter:junit-jupiter-params", version.ref = "junit-jupiter" }
