@@ -6,7 +6,7 @@ plugins {
 
 afterEvaluate {
   tasks.named("generateMetadataFileForPluginMavenPublication") {
-    dependsOn("plainJavadocJar")
+    dependsOn("pluginMavenPlainJavadocJar")
   }
 }
 
