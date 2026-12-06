@@ -1,6 +1,7 @@
 package dev.eidentification.bankid.client.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import dev.eidentification.bankid.client.model.enums.Risk;
 import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDate;
@@ -16,7 +17,7 @@ import java.time.LocalDate;
  * @param bankIdIssueDate The date the BankID was issued to the user.
  *                        The issue date of the ID expressed using ISO 8601 date format YYYY-MM-DD with a UTC time zone offset.
  * @param stepUp          Information about extra verifications that were part of the transaction.
- *                        Only present if a mrtd (machine readable travel document) check was required.
+ *                        Only present if a step up was required.
  * @param signature       The signature as described in the BankID Signature Profile specification. String. Base64-encoded. XML signature.
  * @param ocspResponse    The OCSP response. String. Base64-encoded.
  *                        The OCSP response is signed by a certificate that has the same issuer as the certificate being verified.
@@ -24,6 +25,8 @@ import java.time.LocalDate;
  *                        SHA-1 hash over the base 64 XML signature encoded as UTF-8.
  *                        12 random bytes is added after the hash.
  *                        The nonce is 32 bytes (20 + 12).
+ * @param risk            The risk level of the order. Only present if returnRisk was set in the order, and may be absent
+ *                        if the risk could not be calculated.
  */
 public record CompletionData(
     User user,
@@ -33,13 +36,17 @@ public record CompletionData(
     @Nullable
     StepUp stepUp,
     String signature,
-    String ocspResponse) {
+    String ocspResponse,
+    @Nullable
+    Risk risk) {
 
     /**
-     * Information about extra verifications that were part of the transaction.
+     * Information about extra verifications that were part of the transaction. Each field is only present if that
+     * identity confirmation was requested.
      *
      * @param mrtd True if the mrtd check was performed and passed, false if it was performed but failed.
+     * @param face True if the facial recognition was performed and passed, false if it was performed but failed.
      */
-    public record StepUp(boolean mrtd) {
+    public record StepUp(@Nullable Boolean mrtd, @Nullable Boolean face) {
     }
 }

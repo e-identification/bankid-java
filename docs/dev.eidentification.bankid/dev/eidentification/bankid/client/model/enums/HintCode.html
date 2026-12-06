@@ -30,6 +30,7 @@ loadScripts(document, 'script');</script>
 <li><a href="package-summary.html">Package</a></li>
 <li class="nav-bar-cell1-rev">Class</li>
 <li><a href="package-tree.html">Tree</a></li>
+<li><a href="../../../../../../../deprecated-list.html">Deprecated</a></li>
 <li><a href="../../../../../../../index-all.html">Index</a></li>
 <li><a href="../../../../../../../help-doc.html#class">Help</a></li>
 </ul>
@@ -125,17 +126,41 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code><a href="#CERTIFICATE_ERROR" class="member-name-link">CERTIFICATE_ERROR</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">This error is returned if:</div>
+<div class="block">Returned when the certificate cannot be used.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="#EXPIRED_TRANSACTION" class="member-name-link">EXPIRED_TRANSACTION</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">The order has expired.</div>
 </div>
+<div class="col-first odd-row-color"><code><a href="#FACIAL_RECOGNITION_FAILED" class="member-name-link">FACIAL_RECOGNITION_FAILED</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Identity confirmation using facial recognition failed.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#MRTD_VERIFICATION_FAILED" class="member-name-link">MRTD_VERIFICATION_FAILED</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Identity confirmation using MRTD failed.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#MULTIPLE_BANK_IDS_ON_DEVICE" class="member-name-link">MULTIPLE_BANK_IDS_ON_DEVICE</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The requested feature does not support having multiple BankIDs on the device.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#NFC_NOT_SUPPORTED_BY_DEVICE" class="member-name-link">NFC_NOT_SUPPORTED_BY_DEVICE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The order was picked up by a client device that does not support NFC.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="#NO_CLIENT" class="member-name-link">NO_CLIENT</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">Order is pending.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#OUTSTANDING_TRANSACTION" class="member-name-link">OUTSTANDING_TRANSACTION</a></code></div>
+<div class="col-first even-row-color"><code><a href="#NOT_SUPPORTED_BY_USER_APP" class="member-name-link">NOT_SUPPORTED_BY_USER_APP</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The order was picked up by a client that does not support the requested feature.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#OUTSTANDING_TRANSACTION" class="member-name-link">OUTSTANDING_TRANSACTION</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Order is pending.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#PROCESSING" class="member-name-link">PROCESSING</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Order is pending.</div>
 </div>
@@ -147,21 +172,29 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Order is pending.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#UNKNOWN" class="member-name-link">UNKNOWN</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#STEP_UP_FAILED" class="member-name-link">STEP_UP_FAILED</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">Identity confirmation failed.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#UNKNOWN" class="member-name-link">UNKNOWN</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">New hint code may be introduced without prior notice.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#USER_CALL_CONFIRM" class="member-name-link">USER_CALL_CONFIRM</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="#USER_CALL_CONFIRM" class="member-name-link">USER_CALL_CONFIRM</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Order is waiting for the user to confirm that they have received this order while in a call with the RP.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#USER_CANCEL" class="member-name-link">USER_CANCEL</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="#USER_CANCEL" class="member-name-link">USER_CANCEL</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The order was cancelled by the user.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#USER_DECLINED_CALL" class="member-name-link">USER_DECLINED_CALL</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="#USER_DECLINED_CALL" class="member-name-link">USER_DECLINED_CALL</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The order was cancelled because the user indicated in the app that they are not in a call with the RP about the order.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#USER_FACE" class="member-name-link">USER_FACE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Order is pending.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="#USER_MRTD" class="member-name-link">USER_MRTD</a></code></div>
 <div class="col-last odd-row-color">
@@ -169,6 +202,10 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color"><code><a href="#USER_SIGN" class="member-name-link">USER_SIGN</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Order is pending.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#USER_STEP_UP" class="member-name-link">USER_STEP_UP</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Order is pending.</div>
 </div>
 </div>
@@ -269,6 +306,28 @@ the order they are declared.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="PROCESSING">
+<h3>PROCESSING</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">PROCESSING</span></div>
+<div class="block">Order is pending. The client has received and signed the order, but signature processing is underway.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="USER_STEP_UP">
+<h3>USER_STEP_UP</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">USER_STEP_UP</span></div>
+<div class="block">Order is pending. The client is waiting for the user to choose how to confirm their identity.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="USER_FACE">
+<h3>USER_FACE</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">USER_FACE</span></div>
+<div class="block">Order is pending. A client has launched and received the order but additional steps for providing facial recognition
+ information is required to proceed with the order.</div>
+</section>
+</li>
+<li>
 <section class="detail" id="EXPIRED_TRANSACTION">
 <h3>EXPIRED_TRANSACTION</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">EXPIRED_TRANSACTION</span></div>
@@ -279,7 +338,9 @@ the order they are declared.</div>
 <section class="detail" id="CERTIFICATE_ERROR">
 <h3>CERTIFICATE_ERROR</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">CERTIFICATE_ERROR</span></div>
-<div class="block">This error is returned if:
+<div class="block">Returned when the certificate cannot be used.
+ <p>
+ This happens if:
  <p>
  The user has entered the wrong PIN code too many times. The BankID cannot be used.
  The user’s BankID is blocked.
@@ -315,6 +376,48 @@ the order they are declared.</div>
 <h3>USER_DECLINED_CALL</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">USER_DECLINED_CALL</span></div>
 <div class="block">The order was cancelled because the user indicated in the app that they are not in a call with the RP about the order.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="NOT_SUPPORTED_BY_USER_APP">
+<h3>NOT_SUPPORTED_BY_USER_APP</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">NOT_SUPPORTED_BY_USER_APP</span></div>
+<div class="block">The order was picked up by a client that does not support the requested feature. The user needs to update their BankID client.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="MRTD_VERIFICATION_FAILED">
+<h3>MRTD_VERIFICATION_FAILED</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">MRTD_VERIFICATION_FAILED</span></div>
+<div class="block">Identity confirmation using MRTD failed.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="FACIAL_RECOGNITION_FAILED">
+<h3>FACIAL_RECOGNITION_FAILED</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">FACIAL_RECOGNITION_FAILED</span></div>
+<div class="block">Identity confirmation using facial recognition failed.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="NFC_NOT_SUPPORTED_BY_DEVICE">
+<h3>NFC_NOT_SUPPORTED_BY_DEVICE</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">NFC_NOT_SUPPORTED_BY_DEVICE</span></div>
+<div class="block">The order was picked up by a client device that does not support NFC.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="MULTIPLE_BANK_IDS_ON_DEVICE">
+<h3>MULTIPLE_BANK_IDS_ON_DEVICE</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">MULTIPLE_BANK_IDS_ON_DEVICE</span></div>
+<div class="block">The requested feature does not support having multiple BankIDs on the device.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="STEP_UP_FAILED">
+<h3>STEP_UP_FAILED</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="HintCode.html" title="enum class in dev.eidentification.bankid.client.model.enums">HintCode</a></span>&nbsp;<span class="element-name">STEP_UP_FAILED</span></div>
+<div class="block">Identity confirmation failed.</div>
 </section>
 </li>
 <li>

@@ -3,8 +3,7 @@
 
 # BankID SDK
 
-SDK to interact with BankID API. It includes support for all the v6.0 features. There are
-some [examples that may be useful](./examples).
+SDK to interact with the BankID Relying Party API v6.0.
 
 ## Documentation
 See the project's [Javadoc](https://e-identification.github.io/bankid-java/).
@@ -20,20 +19,20 @@ The artifact is available through Maven Central via Sonatype.
 <dependency>
     <groupId>dev.eidentification</groupId>
     <artifactId>bankid-sdk</artifactId>
-    <version>0.16.0</version>
+    <version>0.17.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```
-implementation 'dev.eidentification:bankid-sdk:0.16.0'
+implementation 'dev.eidentification:bankid-sdk:0.17.0'
 ```
 
 ## Changelog
 
-Please see the [changelog](./CHANGELOG.md) for a release history and indications on how to upgrade from one version to
-another.
+Please see the [releases](https://github.com/e-identification/bankid-java/releases) for a release history and indications
+on how to upgrade from one version to another.
 
 ## Contributing
 
@@ -47,16 +46,20 @@ comments at a maximum of 120 characters of length and code at 120.
 
 ## General Usage
 
-```java 
-import static dev.eidentification.configuration.bankid.Configuration.URL_TEST;
+```java
+import static dev.eidentification.bankid.configuration.Configuration.URL_TEST;
 
 import dev.eidentification.bankid.BankId;
-import dev.eidentification.request.client.bankid.AuthenticationRequest;
-import dev.eidentification.response.client.bankid.AuthenticateResponse;
-import dev.eidentification.utils.client.bankid.ResourceUtils;
-import dev.eidentification.configuration.bankid.Configuration;
-import dev.eidentification.configuration.bankid.Pkcs12;
-import dev.eidentification.exceptions.bankid.BankIdApiErrorException;
+import dev.eidentification.bankid.client.model.Web;
+import dev.eidentification.bankid.client.model.enums.Status;
+import dev.eidentification.bankid.client.request.AuthenticationRequest;
+import dev.eidentification.bankid.client.request.CollectRequest;
+import dev.eidentification.bankid.client.response.AuthenticateResponse;
+import dev.eidentification.bankid.client.response.CollectResponse;
+import dev.eidentification.bankid.client.utils.QRCodeUtils;
+import dev.eidentification.bankid.client.utils.ResourceUtils;
+import dev.eidentification.bankid.configuration.Configuration;
+import dev.eidentification.bankid.configuration.Pkcs12;
 
 final InputStream pkcs12Resource = ResourceUtils.tryInputStreamFrom("test.p12");
 final InputStream caResource = ResourceUtils.tryInputStreamFrom("ca.test.crt");
@@ -71,9 +74,26 @@ final BankId bankId = BankId.of(configuration);
 
 final AuthenticateResponse authenticateResponse = bankId.authenticate(
     AuthenticationRequest.builder()
-        .personalNumber("PERSONAL_NUMBER")
         .endUserIp("IP_ADDRESS")
+        .returnRisk(true)
+        .web(Web.builder()
+            .referringDomain("example.com")
+            .userAgent("USER_AGENT")
+            .deviceIdentifier("DEVICE_IDENTIFIER")
+            .build())
         .build());
+final Instant orderTime = Instant.now();
+
+// Show a new QR code every second
+final String qrCode = QRCodeUtils.qrCode(
+    authenticateResponse.getQrStartToken(), authenticateResponse.getQrStartSecret(), orderTime);
+
+// Collect every other second until the order is complete or failed
+final CollectResponse collectResponse = bankId.collect(new CollectRequest(authenticateResponse.getOrderRef()));
+
+if (collectResponse.getStatus() == Status.COMPLETE) {
+    final String personalNumber = collectResponse.getCompletionData().user().personalNumber();
+}
 ```
 
 ## License

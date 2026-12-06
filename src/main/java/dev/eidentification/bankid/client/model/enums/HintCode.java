@@ -42,6 +42,22 @@ public enum HintCode {
     USER_SIGN("userSign"),
 
     /**
+     * Order is pending. The client has received and signed the order, but signature processing is underway.
+     */
+    PROCESSING("processing"),
+
+    /**
+     * Order is pending. The client is waiting for the user to choose how to confirm their identity.
+     */
+    USER_STEP_UP("userStepUp"),
+
+    /**
+     * Order is pending. A client has launched and received the order but additional steps for providing facial recognition
+     * information is required to proceed with the order.
+     */
+    USER_FACE("userFace"),
+
+    /**
      * The order has expired. The BankID security app/program did not launch, the user did not finalize the signing or the RP called collect too late.
      */
     EXPIRED_TRANSACTION("expiredTransaction"),
@@ -79,6 +95,36 @@ public enum HintCode {
      * The order was cancelled because the user indicated in the app that they are not in a call with the RP about the order.
      */
     USER_DECLINED_CALL("userDeclinedCall"),
+
+    /**
+     * The order was picked up by a client that does not support the requested feature. The user needs to update their BankID client.
+     */
+    NOT_SUPPORTED_BY_USER_APP("notSupportedByUserApp"),
+
+    /**
+     * Identity confirmation using MRTD failed.
+     */
+    MRTD_VERIFICATION_FAILED("mrtdVerificationFailed"),
+
+    /**
+     * Identity confirmation using facial recognition failed.
+     */
+    FACIAL_RECOGNITION_FAILED("facialRecognitionFailed"),
+
+    /**
+     * The order was picked up by a client device that does not support NFC.
+     */
+    NFC_NOT_SUPPORTED_BY_DEVICE("nfcNotSupportedByDevice"),
+
+    /**
+     * The requested feature does not support having multiple BankIDs on the device.
+     */
+    MULTIPLE_BANK_IDS_ON_DEVICE("multipleBankIdsOnDevice"),
+
+    /**
+     * Identity confirmation failed.
+     */
+    STEP_UP_FAILED("stepUpFailed"),
 
     /**
      * New hint code may be introduced without prior notice.
